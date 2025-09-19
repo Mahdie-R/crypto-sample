@@ -1,24 +1,44 @@
+import {useState , useEffect } from "react"
 import { useNavigate } from "react-router-dom";
 import CryptoCard from "./CryptoCard"
+import fetchAssets from "../api/coincap";
 
-const mockData = [
-  { id: "bitcoin", name: "Bitcoin", price: 62000, symbol: "BTC" },
-  { id: "ethereum", name: "Ethereum", price: 3400, symbol: "ETH" },
-  { id: "dogecoin", name: "Dogecoin", price: 0.12, symbol: "DOGE" },
-];
 
 const CryptoList =()=>{
-    const navigate = useNavigate();
+
+const [ assets , setAssets ] = useState([]);
+const [loading , setLoading ] = useState(true);
+const [error , setError ] = useState(null);
+const navigate = useNavigate();
+
+    useEffect(()=> {
+        fetchAssets()
+        .then((data) => {
+            setAssets(data);
+
+        })
+        .catch((err) => {
+            console.log(err);
+            setError("Unable to load data ");
+
+        })
+
+    .finally(()=> setLoading(false));
+    }, []);
+      if (loading) return <div>Loading…</div>;
+  if (error) return <div>{error}</div>;
+
+
     return(
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {mockData.map((crypto)=>(
-                <CryptoCard
-                key={crypto.id}
-                name={crypto.name}
-                price={crypto.price}
-                symbol={crypto.symbol}
-                onClick={() =>navigate(`/details/${crypto.id}`)}
-                />
+         {assets.map((asset) => (
+        <CryptoCard
+          key={asset.id}
+          name={asset.name}
+          symbol={asset.symbol}
+          price={Number(asset.priceUsd)}
+          onClick={() => navigate(`/details/${asset.id}`)}
+        />
             ))}
 
         </div>
