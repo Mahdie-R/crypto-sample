@@ -10,7 +10,7 @@ const mockData = [
 const CryptoList =()=>{
     const navigate = useNavigate();
     return(
-        <div className="">
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {mockData.map((crypto)=>(
                 <CryptoCard
                 key={crypto.id}

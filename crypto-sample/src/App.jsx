@@ -6,7 +6,7 @@ const App =() =>{
   return(
  
 <Router>
-<div >
+ <div className="min-h-screen bg-gray-50">
     <Routes>
 <Route path="/" element={<Home />} />
 <Route path="/details/:id" element={<Details />} />
