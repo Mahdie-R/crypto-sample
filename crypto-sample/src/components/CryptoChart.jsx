@@ -10,7 +10,7 @@ const CryptoChart = ({cryptoId})=>{
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetchAssetHistory(cryptoId, "h1")  // or "d1", "h8", etc.
+    fetchAssetHistory(cryptoId, "h1") 
       .then((data) => {
         setHistory(data);
       })
@@ -25,7 +25,6 @@ const CryptoChart = ({cryptoId})=>{
   if (error) return <div>{error}</div>;
 
 
-    // Prepare data for Highcharts: x-axis (dates), y-axis (price)
   const categories = history.map((point) => new Date(point.time).toLocaleString());
   const prices = history.map((point) => Number(point.priceUsd));
   

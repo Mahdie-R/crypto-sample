@@ -12,7 +12,7 @@ const [error , setError ] = useState(null);
 const navigate = useNavigate();
 
     useEffect(()=> {
-        fetchAssets()
+        fetchAssets(30)
         .then((data) => {
             setAssets(data);
 
