@@ -1,9 +1,10 @@
+import CryptoList from "../components/CryptoList";
 const Home =()=>{
     return(
 
-<div className="">
-    <h1 className="">💰 Crypto Prices</h1>
-    <CryptoList />
+<div className="text-black">
+    <h1 className="text-2xl font-bold"> Crypto Prices</h1>
+        <CryptoList />
 </div>
 
     );
